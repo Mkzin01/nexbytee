@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NexByte">
+  <defs>
+    <radialGradient id="disc" cx="34%" cy="24%" r="88%">
+      <stop offset="0%" stop-color="#5A9BFF"/>
+      <stop offset="46%" stop-color="#1B6DF5"/>
+      <stop offset="100%" stop-color="#0B4ED6"/>
+    </radialGradient>
+  </defs>
+
+  <!-- disco: nada por trás, os cantos ficam transparentes -->
+  <circle cx="256" cy="256" r="250" fill="url(#disc)"/>
+
+  <!-- relâmpago: mesmo traçado do logótipo do cabeçalho.
+       O path mede 20x22 unidades com o stroke incluído e está centrado em
+       (12,12); scale 10.9 dá 240px de altura visual, centrado em (256,256). -->
+  <g transform="translate(125.2 125.2) scale(10.9)"
+     fill="none" stroke="#FFFFFF" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+  </g>
+</svg>
