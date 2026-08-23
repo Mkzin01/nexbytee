@@ -697,7 +697,7 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <section id="top" className="relative overflow-hidden pb-12 pt-28 sm:pb-24 sm:pt-36">
       {/* camadas de fundo */}
       <div className="pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_50%_20%,black_25%,transparent_75%)]">
         <CircuitCanvas />
@@ -2109,7 +2109,7 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section className="relative overflow-hidden py-20 sm:py-28">
+    <section className="relative overflow-hidden py-14 sm:py-28">
       <div className="grid-bg-animated pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_70%)]" />
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
@@ -2303,9 +2303,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="relative py-16 sm:py-24">
+    <section id={id} className="relative py-10 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <header className="mb-10 border-t border-border pt-6 sm:mb-14">
+        <header className="mb-8 border-t border-border pt-5 sm:mb-14 sm:pt-6">
           <div className="grid gap-5 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-8">
             <div className="flex items-center gap-3 md:block">
               <div className="num font-mono text-[11px] font-semibold tracking-[0.2em] text-primary">
