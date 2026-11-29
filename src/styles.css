@@ -41,6 +41,9 @@
   --color-electric-glow: var(--electric-glow);
   --color-cyan: var(--cyan);
   --color-hairline: var(--hairline);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
 }
 
 :root {
@@ -66,6 +69,14 @@
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.67 0.185 250);
+
+  /* Azul da marca, o mesmo do logótipo. Usado no fundo dos botões porque
+     dá 4,83:1 com texto branco; o --primary, mais claro, fica nos 2,94:1 e
+     não cumpre o mínimo de 4,5 para texto. O --primary continua a servir
+     acentos, ícones e texto sobre o fundo escuro, onde passa folgado. */
+  --brand: #0066ff;
+  --brand-hover: #0b57d8;
+  --brand-foreground: #ffffff;
 
   --graphite: oklch(0.3 0.014 263);
   --electric: oklch(0.67 0.185 250);

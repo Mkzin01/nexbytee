@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   Globe,
@@ -14,12 +15,10 @@ import {
   Palette,
   TrendingUp,
   Menu,
+  MessageCircle,
   X,
   Phone,
   Mail,
-  Instagram,
-  Facebook,
-  Linkedin,
   Zap,
   ShieldCheck,
   Code2,
@@ -455,7 +454,7 @@ function ScrollProgress() {
   }, []);
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-[65] h-px bg-transparent">
+      <div className="fixed inset-x-0 top-0 z-[65] h-[3px] bg-transparent sm:h-px">
         <div
           className="h-full bg-gradient-to-r from-primary via-cyan to-primary shadow-[0_0_12px_var(--electric-glow)] transition-[width] duration-150"
           style={{ width: `${p}%` }}
@@ -479,6 +478,29 @@ function ScrollProgress() {
         <span className="font-mono text-[10px] tracking-widest text-muted-foreground/40">%</span>
       </div>
     </>
+  );
+}
+
+/** Numa página de 18 ecrãs no telemóvel, raspar o dedo até ao topo não é saída. */
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > window.innerHeight * 1.5);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return (
+    <button
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Voltar ao topo"
+      className={cn(
+        "fixed bottom-[5.5rem] right-5 z-[60] grid h-11 w-11 place-items-center rounded-xl border border-border bg-[oklch(0.17_0.015_263)]/90 text-muted-foreground backdrop-blur-xl transition-all duration-300 hover:border-primary hover:text-foreground sm:bottom-[6.75rem] sm:right-8",
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
+      )}
+    >
+      <ArrowUp className="h-4 w-4" />
+    </button>
   );
 }
 
@@ -550,6 +572,7 @@ function Index() {
       <Spotlight />
       <ScrollProgress />
       <WhatsAppFloat />
+      <BackToTop />
       <Nav open={navOpen} setOpen={setNavOpen} />
 
       <main className="relative z-10">
@@ -587,6 +610,7 @@ const NAV_IDS = NAV_LINKS.map(([, id]) => id);
 function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(NAV_IDS);
+  const activeIndex = NAV_IDS.indexOf(active);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 16);
@@ -605,12 +629,33 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
             : "border-transparent bg-transparent",
         )}
       >
-        <a href="#top" className="group flex shrink-0 items-center gap-2.5">
+        <a
+          href="#top"
+          className="group flex min-h-11 shrink-0 items-center gap-2.5"
+          aria-label="NexByte — ir para o início"
+        >
           <LogoMark className="h-9 w-9 shrink-0 transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_14px_var(--electric-glow)]" />
           <span className="font-display text-[17px] font-bold tracking-tight transition-colors group-hover:text-cyan">
             NexByte
           </span>
         </a>
+
+        {/* "Onde estou": no telemóvel a navegação está escondida atrás do
+            hambúrguer, por isso esta etiqueta é a única pista da secção atual. */}
+        <div className="flex min-w-0 flex-1 justify-center md:hidden" aria-hidden>
+          <span
+            className={cn(
+              "truncate rounded-md border border-border/70 bg-secondary/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-opacity duration-300",
+              scrolled && activeIndex >= 0 ? "opacity-100" : "pointer-events-none opacity-0",
+            )}
+          >
+            <span className="text-cyan">
+              {String(Math.max(activeIndex, 0) + 1).padStart(2, "0")}
+            </span>
+            <span className="mx-1.5 text-muted-foreground/40">/</span>
+            {NAV_LINKS[Math.max(activeIndex, 0)][0]}
+          </span>
+        </div>
 
         <nav className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map(([label, id], i) => (
@@ -639,7 +684,7 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
         <div className="hidden shrink-0 md:block">
           <a
             href={getWhatsAppUrl("Olá NexByte, gostaria de pedir um orçamento através do site.")}
-            className="group inline-flex items-center gap-2 rounded-lg border border-primary/45 bg-primary/12 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            className="group inline-flex items-center gap-2 rounded-lg border border-primary/45 bg-primary/12 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition-all hover:border-primary hover:bg-brand hover:text-brand-foreground"
           >
             Orçamento
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -647,7 +692,7 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
         </div>
 
         <button
-          className="rounded-md border border-border p-2 text-foreground md:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-border text-foreground md:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
           aria-expanded={open}
@@ -664,15 +709,38 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
                 key={id}
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                aria-current={active === id ? "true" : undefined}
+                className={cn(
+                  "flex min-h-11 items-center justify-between px-4 py-3.5 text-sm transition-colors",
+                  active === id
+                    ? "bg-secondary/70 font-semibold text-foreground"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                )}
               >
                 <span className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] text-primary/60">
+                  <span
+                    className={cn(
+                      "h-4 w-0.5 rounded-full transition-colors",
+                      active === id ? "bg-cyan" : "bg-transparent",
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "font-mono text-[10px]",
+                      active === id ? "text-cyan" : "text-primary/60",
+                    )}
+                  >
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {label}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-40" />
+                {active === id ? (
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-cyan">
+                    aqui
+                  </span>
+                ) : (
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-40" />
+                )}
               </a>
             ))}
           </div>
@@ -681,7 +749,7 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
               href={getWhatsAppUrl(
                 "Olá NexByte, gostaria de pedir um orçamento através do menu mobile.",
               )}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground"
+              className="inline-flex w-full items-center justify-center gap-2 min-h-11 rounded-lg bg-brand px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-foreground"
             >
               Pedir Orçamento <ArrowRight className="h-3.5 w-3.5" />
             </a>
@@ -752,7 +820,7 @@ function Hero() {
                 href={getWhatsAppUrl(
                   "Olá NexByte, gostaria de pedir um orçamento para o meu projeto.",
                 )}
-                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:shadow-[0_18px_45px_-16px_var(--electric-glow)] sm:w-auto"
+                className="group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden min-h-11 rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-all hover:shadow-[0_18px_45px_-16px_var(--electric-glow)] sm:w-auto"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative">Pedir Orçamento</span>
@@ -760,7 +828,7 @@ function Hero() {
               </a>
               <a
                 href="#projetos"
-                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-border bg-[oklch(0.19_0.015_263)]/60 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur transition-all hover:border-primary/50 hover:bg-secondary sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2.5 min-h-11 rounded-lg border border-border bg-[oklch(0.19_0.015_263)]/60 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur transition-all hover:border-primary/50 hover:bg-secondary sm:w-auto"
               >
                 Ver Projetos
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
@@ -1067,7 +1135,7 @@ function ServiceCard({
 
         <a
           href={getWhatsAppUrl(`Olá NexByte, gostaria de saber mais sobre o serviço: ${s.title}`)}
-          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-cyan"
+          className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-cyan"
         >
           Saber mais
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1148,14 +1216,14 @@ function Services() {
             <button
               onClick={() => scrollTo((active - 1 + services.length) % services.length)}
               aria-label="Serviço anterior"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-muted-foreground transition-all active:scale-95"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-border text-muted-foreground transition-all active:scale-95"
             >
               <ArrowRight className="h-3.5 w-3.5 rotate-180" />
             </button>
             <button
               onClick={() => scrollTo((active + 1) % services.length)}
               aria-label="Serviço seguinte"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-primary/40 bg-primary/10 text-primary transition-all active:scale-95"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-primary/40 bg-primary/10 text-primary transition-all active:scale-95"
             >
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -1276,9 +1344,9 @@ function Plans() {
                 `Olá NexByte, gostaria de pedir um orçamento para o plano: ${p.name}`,
               )}
               className={cn(
-                "relative mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all",
+                "relative mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all",
                 p.featured
-                  ? "mt-8 bg-primary text-primary-foreground hover:shadow-[0_16px_40px_-16px_var(--electric-glow)]"
+                  ? "mt-8 bg-brand text-brand-foreground hover:shadow-[0_16px_40px_-16px_var(--electric-glow)]"
                   : "mt-8 border border-border bg-secondary text-foreground hover:border-primary/50 hover:bg-accent",
               )}
             >
@@ -1332,7 +1400,7 @@ function Process() {
               style={{ transitionDelay: `${i * 70}ms` }}
               className="group relative flex translate-y-4 gap-4 opacity-0 transition-all duration-500 lg:block"
             >
-              <span className="relative z-10 mt-0.5 grid h-[27px] w-[27px] shrink-0 place-items-center rounded-full border border-border bg-[oklch(0.17_0.015_263)] font-mono text-[10px] font-semibold text-muted-foreground transition-all duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground lg:h-[27px] lg:w-[27px]">
+              <span className="relative z-10 mt-0.5 grid h-[27px] w-[27px] shrink-0 place-items-center rounded-full border border-border bg-[oklch(0.17_0.015_263)] font-mono text-[10px] font-semibold text-muted-foreground transition-all duration-500 group-hover:border-primary group-hover:bg-brand group-hover:text-brand-foreground lg:h-[27px] lg:w-[27px]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="lg:mt-5 lg:pr-4">
@@ -1488,7 +1556,7 @@ function Portfolio() {
                 <span className="num rounded border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10px] tracking-wider text-white/85 backdrop-blur">
                   {p.year}
                 </span>
-                <span className="rounded border border-primary/40 bg-primary/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-primary-foreground backdrop-blur">
+                <span className="rounded border border-primary/40 bg-brand/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-brand-foreground backdrop-blur">
                   {p.tag}
                 </span>
               </div>
@@ -1533,13 +1601,19 @@ function Portfolio() {
                 ))}
               </div>
 
-              <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+              <div className="mt-auto border-t border-border pt-4">
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">
                   stack <span className="text-foreground/75">{p.stack.join(" · ")}</span>
                 </div>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+                <a
+                  href={getWhatsAppUrl(
+                    `Olá NexByte, vi o projeto ${p.name} no site e queria algo semelhante para o meu negócio.`,
+                  )}
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan transition-colors hover:text-foreground"
+                >
+                  Quero um site assim
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
               </div>
             </div>
           </article>
@@ -1564,6 +1638,7 @@ function WhyUs() {
   ];
   return (
     <Section
+      id="porque"
       index="05"
       kicker="Porquê NexByte"
       meta="spec sheet"
@@ -1627,6 +1702,7 @@ function GoogleBusiness() {
 
   return (
     <Section
+      id="google-business"
       index="06"
       kicker="Google Business"
       meta="local seo"
@@ -1715,7 +1791,7 @@ function GoogleBusiness() {
                 ].map((a) => (
                   <div
                     key={a.l}
-                    className="flex cursor-default items-center justify-center gap-1.5 rounded-md bg-secondary py-2 font-mono uppercase tracking-wider text-foreground transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+                    className="flex cursor-default items-center justify-center gap-1.5 rounded-md bg-secondary py-2 font-mono uppercase tracking-wider text-foreground transition-colors duration-300 hover:bg-brand hover:text-brand-foreground"
                   >
                     <a.i className="h-3 w-3" />
                     {a.l}
@@ -1727,7 +1803,7 @@ function GoogleBusiness() {
               <div className="scanline grid-bg-animated relative mt-3 h-36 overflow-hidden rounded-lg border border-border">
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <div className="pulse-ring relative grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg">
+                  <div className="pulse-ring relative grid h-8 w-8 place-items-center rounded-full bg-brand text-brand-foreground shadow-lg">
                     <MapPin className="h-4 w-4" />
                   </div>
                 </div>
@@ -1770,7 +1846,7 @@ function GoogleBusiness() {
                       className={cn(
                         "num grid h-5 w-5 shrink-0 place-items-center rounded font-mono text-[10px] font-bold",
                         r.active
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-brand text-brand-foreground"
                           : "bg-secondary text-muted-foreground",
                       )}
                     >
@@ -1820,6 +1896,7 @@ function LandingSection() {
   ];
   return (
     <Section
+      id="landing-pages"
       index="07"
       kicker="Landing Pages"
       meta="cro"
@@ -1934,7 +2011,7 @@ function LogoSection() {
             href={getWhatsAppUrl(
               "Olá NexByte, gostaria de um orçamento para a criação de um logótipo.",
             )}
-            className="group mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground transition-all hover:shadow-[0_16px_40px_-16px_var(--electric-glow)]"
+            className="group mt-7 inline-flex items-center gap-2 min-h-11 rounded-lg bg-brand px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-foreground transition-all hover:shadow-[0_16px_40px_-16px_var(--electric-glow)]"
           >
             Quero o meu logótipo
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -2039,7 +2116,7 @@ function FAQ() {
           </p>
           <a
             href={getWhatsAppUrl("Olá NexByte, tenho uma dúvida sobre os vossos serviços.")}
-            className="group mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-secondary px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-all hover:border-primary/50"
+            className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-secondary px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-all hover:border-primary/50"
           >
             Falar connosco
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -2088,7 +2165,7 @@ function FAQ() {
                     className={cn(
                       "mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded border transition-all duration-300",
                       isOpen
-                        ? "border-primary bg-primary text-primary-foreground"
+                        ? "border-primary bg-brand text-brand-foreground"
                         : "border-border text-muted-foreground",
                     )}
                   >
@@ -2154,7 +2231,7 @@ function FinalCTA() {
             href={getWhatsAppUrl(
               "Olá NexByte, gostaria de pedir um orçamento e transformar a minha presença digital.",
             )}
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all hover:shadow-[0_22px_60px_-18px_var(--electric-glow)] sm:text-base"
+            className="group relative inline-flex items-center gap-2.5 overflow-hidden min-h-11 rounded-lg bg-brand px-7 py-4 text-sm font-semibold text-brand-foreground transition-all hover:shadow-[0_22px_60px_-18px_var(--electric-glow)] sm:text-base"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Phone className="relative h-4 w-4" />
@@ -2196,46 +2273,58 @@ function Footer() {
             </div>
           </div>
 
-          <FooterCol title="Empresa" items={["Sobre", "Projetos", "Blog", "Contacto"]} />
+          <FooterCol
+            title="Empresa"
+            items={[
+              ["Porquê NexByte", "#porque"],
+              ["Projetos", "#projetos"],
+              ["Processo", "#processo"],
+              ["Planos", "#planos"],
+            ]}
+          />
           <FooterCol
             title="Serviços"
-            items={["Websites", "Landing Pages", "Google Business", "SEO", "Branding"]}
+            items={[
+              ["Websites", "#servicos"],
+              ["Landing Pages", "#landing-pages"],
+              ["Google Business", "#google-business"],
+              ["Logótipo", "#logotipo"],
+              ["Perguntas frequentes", "#faq"],
+            ]}
           />
 
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/50">
               Contacto
             </div>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted-foreground">
+            {/* Três canais, não um. Quem não usa WhatsApp ficava sem caminho. */}
+            <ul className="mt-4 space-y-1 text-[13px] text-muted-foreground">
               <li>
                 <a
                   href={getWhatsAppUrl("Olá NexByte, gostaria de falar convosco.")}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-foreground"
                 >
-                  <Phone className="h-3.5 w-3.5 text-primary" /> WhatsApp
+                  <MessageCircle className="h-3.5 w-3.5 text-primary" /> WhatsApp
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:ola@nexbyte.pt"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+                  href={`tel:+${WHATSAPP_NUMBER}`}
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-foreground"
+                >
+                  <Phone className="h-3.5 w-3.5 text-primary" />
+                  <span className="num">+351 932 111 175</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:ola@nexbyte.pt?subject=Pedido%20de%20or%C3%A7amento"
+                  className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-foreground"
                 >
                   <Mail className="h-3.5 w-3.5 text-primary" /> ola@nexbyte.pt
                 </a>
               </li>
             </ul>
-            <div className="mt-5 flex gap-2">
-              {[Instagram, Facebook, Linkedin].map((Ic, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="grid h-9 w-9 place-items-center rounded-lg border border-border text-muted-foreground transition-all hover:border-primary hover:text-cyan"
-                  aria-label="Redes sociais"
-                >
-                  <Ic className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -2259,17 +2348,20 @@ function Footer() {
   );
 }
 
-function FooterCol({ title, items }: { title: string; items: string[] }) {
+function FooterCol({ title, items }: { title: string; items: [string, string][] }) {
   return (
     <div>
       <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/50">
         {title}
       </div>
-      <ul className="mt-4 space-y-2.5 text-[13px] text-muted-foreground">
-        {items.map((i) => (
-          <li key={i}>
-            <a href="#" className="transition-colors hover:text-foreground">
-              {i}
+      <ul className="mt-4 space-y-1 text-[13px] text-muted-foreground">
+        {items.map(([label, href]) => (
+          <li key={href + label}>
+            <a
+              href={href}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+            >
+              {label}
             </a>
           </li>
         ))}
