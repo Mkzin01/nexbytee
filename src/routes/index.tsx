@@ -31,6 +31,7 @@ import {
   Navigation as NavigationIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LogoMark } from "@/components/logo-mark";
 import heroMockup from "@/assets/hero-nexbyte.jpg";
 import auroraImg from "@/assets/portfolio/aurora.jpg";
 import novaImg from "@/assets/portfolio/nova.jpg";
@@ -605,9 +606,7 @@ function Nav({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
         )}
       >
         <a href="#top" className="group flex shrink-0 items-center gap-2.5">
-          <span className="logo-3d grid h-9 w-9 place-items-center rounded-lg text-primary">
-            <Zap className="relative h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
-          </span>
+          <LogoMark className="h-9 w-9 shrink-0 transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_14px_var(--electric-glow)]" />
           <span className="font-display text-[17px] font-bold tracking-tight transition-colors group-hover:text-cyan">
             NexByte
           </span>
@@ -2184,9 +2183,7 @@ function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="group flex items-center gap-2.5">
-              <span className="logo-3d grid h-9 w-9 place-items-center rounded-lg text-primary">
-                <Zap className="relative h-4 w-4" />
-              </span>
+              <LogoMark className="h-9 w-9 shrink-0" />
               <span className="font-display text-lg font-bold tracking-tight">NexByte</span>
             </div>
             <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-muted-foreground">

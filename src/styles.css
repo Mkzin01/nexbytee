@@ -355,36 +355,6 @@
   perspective-origin: 50% 50%;
 }
 
-@utility logo-3d {
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(140deg, oklch(0.28 0.03 258) 0%, oklch(0.16 0.014 262) 100%);
-  border: 1px solid oklch(1 0 0 / 14%);
-  box-shadow:
-    0 8px 22px -10px oklch(0 0 0 / 70%),
-    inset 0 1px 1px oklch(1 0 0 / 10%);
-  transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  overflow: hidden;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 120%, var(--electric) 0%, transparent 65%);
-    opacity: 0.25;
-    transition: opacity 0.45s ease;
-  }
-
-  &:hover {
-    border-color: oklch(0.67 0.185 250 / 60%);
-    box-shadow:
-      0 14px 30px -12px oklch(0 0 0 / 75%),
-      0 0 22px -6px var(--electric-glow),
-      inset 0 1px 2px oklch(1 0 0 / 16%);
-    &::after { opacity: 0.6; }
-  }
-}
-
 @utility icon-3d {
   transform-style: preserve-3d;
   background-image: linear-gradient(
