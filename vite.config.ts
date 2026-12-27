@@ -7,6 +7,12 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
+// O GitHub Pages serve um projeto em /<repo>/, não na raiz, por isso os
+// caminhos dos assets têm de levar esse prefixo. BASE_PATH deixa isso ser
+// decidido no momento do build: o workflow do Pages passa "/nexbytee/",
+// e a Vercel (ou qualquer host na raiz) não passa nada e fica em "/".
+const base = process.env.BASE_PATH || "/";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -14,6 +20,7 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    base,
     plugins: [mcpPlugin()],
   },
 });

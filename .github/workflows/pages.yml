@@ -1,0 +1,60 @@
+name: GitHub Pages
+
+# O site é uma app TanStack Start com SSR, e o GitHub Pages só serve
+# ficheiros estáticos. Como o conteúdo desta landing page não depende do
+# servidor, o build gera o HTML à frente: arranca o servidor que acabou de
+# construir, pede-lhe a página e grava-a ao lado dos assets.
+#
+# As rotas de servidor (/mcp, /.well-known/...) não existem nesta versão —
+# são ferramentas do Lovable e não fazem parte do site público.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --no-audit --no-fund
+
+      - name: Build
+        env:
+          # O Pages serve o projeto em /<repo>/, não na raiz.
+          BASE_PATH: /${{ github.event.repository.name }}/
+          NITRO_PRESET: node
+        run: npm run build
+
+      - name: Exportar HTML estático
+        run: node scripts/export-static.mjs
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -9,34 +9,53 @@ Construído com [Lovable](https://lovable.dev) sobre TanStack Start (React + Vit
 
 ## Publicação
 
-Esta app tem **renderização no servidor** (SSR) e rotas de servidor (`/mcp`,
-`/.well-known/...`). O build não produz uma pasta de ficheiros estáticos: gera
-os assets em `dist/` e uma função que renderiza as páginas.
+Esta app é TanStack Start com **renderização no servidor**. O build não
+produz uma pasta de ficheiros estáticos: gera os assets e um servidor.
 
-> **Por isso o GitHub Pages não serve este site.** O Pages só entrega
-> ficheiros estáticos; sem `index.html` na raiz, mostra o `README.md`
-> renderizado. Não é um erro do build — é o host errado para o tipo de app.
+Mas o conteúdo desta landing page não depende do servidor, por isso dá para
+pré-renderizá-la e hospedá-la em qualquer lado.
 
-### Netlify
+### GitHub Pages (atual)
 
-Já configurado em `netlify.toml`. Para ligar:
+Configurado em `.github/workflows/pages.yml`, publica a cada push para
+`main`. Para ligar, uma vez: **Settings → Pages → Source: GitHub Actions**.
 
-1. [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an
-   existing project** → GitHub → escolhe `nexbytee`.
-2. Não mexas nas definições de build — o Netlify lê o `netlify.toml`
-   (comando `npm run build`, publish `dist`, `NITRO_PRESET=netlify`).
-3. **Deploy site**.
+O workflow constrói com `BASE_PATH=/<repo>/` — o Pages serve o projeto numa
+subpasta, não na raiz — e depois corre `scripts/export-static.mjs`, que
+arranca o servidor acabado de construir, lhe pede a página e grava o HTML
+ao lado dos assets.
 
-A partir daí, cada push para `main` publica automaticamente. A função SSR é
-detetada em `.netlify/functions-internal/` e declara `path = "/*"` com
-`preferStatic`, por isso os assets são servidos primeiro e o resto vai para o
-servidor — não é preciso `_redirects`.
+Fizemos isto à mão porque o preset `github-pages` do nitro 3 beta ainda não
+consegue pré-renderizar esta app: o crawler recebe 404 e o build falha.
+
+Para reproduzir localmente:
+
+```sh
+BASE_PATH=/nexbytee/ NITRO_PRESET=node npm run build
+npm run export:static      # escreve dist-pages/
+```
+
+**O que fica de fora:** as rotas de servidor (`/mcp`, `/.well-known/...`)
+não existem na versão estática. São ferramentas do Lovable e não fazem
+parte do site público.
+
+### Vercel
+
+Suporta SSR, por isso não precisa de export estático nem de caminho base.
+Importa o repositório e define uma variável de ambiente:
+
+```
+NITRO_PRESET=vercel
+```
+
+O build passa a gerar `.vercel/output` e a Vercel serve a partir daí, com
+as rotas de servidor incluídas.
 
 ### Lovable
 
-Continua a publicar a partir de `main` em https://nexbytee.lovable.app, sem
-configuração. O `NITRO_PRESET` do `netlify.toml` não o afeta: o ambiente de
-build do Lovable força sempre o seu próprio alvo.
+Continua a publicar a partir de `main`, sem configuração. O `BASE_PATH` e o
+`NITRO_PRESET` não o afetam: o ambiente de build do Lovable força sempre o
+seu próprio alvo.
 
 ## Desenvolvimento
 
