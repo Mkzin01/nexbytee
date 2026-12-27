@@ -10,6 +10,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+
+const BASE = import.meta.env.BASE_URL;
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -101,9 +103,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       // SVG primeiro: o browser que o suportar usa-o e fica nítido em qualquer
       // tamanho; os PNG ficam como alternativa para os que não suportam.
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "512x512" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      // BASE_URL leva o prefixo do host (ex. "/nexbytee/" no GitHub Pages,
+      // "/" na Vercel). Sem ele, os ícones dariam 404 fora da raiz.
+      { rel: "icon", href: `${BASE}favicon.svg`, type: "image/svg+xml" },
+      { rel: "icon", href: `${BASE}favicon.png`, type: "image/png", sizes: "512x512" },
+      { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png`, sizes: "180x180" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
