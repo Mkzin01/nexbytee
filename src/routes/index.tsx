@@ -390,17 +390,51 @@ const STATS = [
   { v: 95, s: "+", l: "pontos no Lighthouse" },
 ];
 
+/**
+ * Fundo animado do hero.
+ *
+ * Quatro camadas, todas em CSS: uma grelha que deriva, três manchas de luz
+ * com ritmos diferentes (para o movimento nunca se repetir à vista) e um
+ * feixe que atravessa de tempos a tempos.
+ *
+ * A máscara apaga tudo antes de o conteúdo acabar, para o texto nunca
+ * assentar sobre as zonas mais carregadas.
+ */
+function HeroBackdrop() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)]"
+      aria-hidden
+    >
+      <div className="hero-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_20%,transparent_78%)]" />
+
+      <div className="aurora-a absolute -left-[15%] -top-[30%] h-[42rem] w-[42rem] rounded-full" />
+      <div className="aurora-b absolute -right-[18%] -top-[18%] h-[38rem] w-[38rem] rounded-full" />
+      <div className="aurora-c absolute left-[25%] top-[8%] h-[34rem] w-[34rem] rounded-full" />
+
+      {/* impulsos a descer, encostados às linhas da grelha (múltiplos de 60px) */}
+      {[
+        { left: "12%", delay: "0s", duration: "7s" },
+        { left: "31%", delay: "2.4s", duration: "9s" },
+        { left: "68%", delay: "1.2s", duration: "8s" },
+        { left: "86%", delay: "4s", duration: "10s" },
+      ].map((l) => (
+        <span
+          key={l.left}
+          className="pulse-line absolute top-0 h-20 w-px"
+          style={{ left: l.left, animationDelay: l.delay, animationDuration: l.duration }}
+        />
+      ))}
+
+      <div className="hero-beam absolute -inset-y-10 left-0 w-full" />
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-14 pt-28 sm:pb-24 sm:pt-40">
-      {/* halo muito ténue, a única decoração do hero */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
-        aria-hidden
-        style={{
-          background: "radial-gradient(60% 60% at 50% 0%, rgb(0 102 255 / 7%), transparent 70%)",
-        }}
-      />
+      <HeroBackdrop />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
