@@ -66,17 +66,24 @@ npm run export:static      # escreve dist-pages/
 não existem na versão estática. São ferramentas do Lovable e não fazem
 parte do site público.
 
-### Vercel
+### Vercel — destino definitivo
 
-Suporta SSR, por isso não precisa de export estático nem de caminho base.
-Importa o repositório e define uma variável de ambiente:
+Suporta SSR, por isso não precisa de export estático nem de caminho base —
+e as rotas de servidor (`/mcp`, `/.well-known/...`) voltam a funcionar.
 
-```
-NITRO_PRESET=vercel
-```
+**Não é preciso configurar nada.** O `vite.config.ts` deteta a variável
+`VERCEL=1`, que a Vercel define durante o build, e escolhe o preset
+sozinho. Importar o repositório chega:
 
-O build passa a gerar `.vercel/output` e a Vercel serve a partir daí, com
-as rotas de servidor incluídas.
+1. [vercel.com/new](https://vercel.com/new) → importar `nexbytee`
+2. Aceitar as predefinições → **Deploy**
+
+O build gera `.vercel/output` no formato Build Output API v3 (uma função
+SSR em `functions/__server.func` e os assets em `static/`), que é o que a
+Vercel espera.
+
+Depois de a Vercel estar a servir, apaga-se a pasta `preview/` e o
+workflow do Pages.
 
 ### Lovable
 
