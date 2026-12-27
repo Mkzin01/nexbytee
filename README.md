@@ -15,10 +15,37 @@ produz uma pasta de ficheiros estáticos: gera os assets e um servidor.
 Mas o conteúdo desta landing page não depende do servidor, por isso dá para
 pré-renderizá-la e hospedá-la em qualquer lado.
 
-### GitHub Pages (atual)
+### GitHub Pages — já no ar
 
-Configurado em `.github/workflows/pages.yml`, publica a cada push para
-`main`. Para ligar, uma vez: **Settings → Pages → Source: GitHub Actions**.
+**https://mkzin01.github.io/nexbytee/preview/**
+
+A pasta `preview/` contém o site já construído e é servida pelo build
+automático do Pages (o modo "Deploy from a branch", que este repositório já
+tinha ligado). É uma solução temporária: permite ver o site sem mexer em
+definições, mas mete o resultado do build dentro do repositório.
+
+Regenerar depois de mudar o site:
+
+```sh
+npm run build:preview
+```
+
+> O site **não** pode ficar na raiz do repositório: o Vite usa um
+> `index.html` da raiz como ponto de entrada e o build passa a falhar.
+> Daí a subpasta.
+
+#### O caminho definitivo
+
+Quando `Settings → Pages → Source` estiver em **GitHub Actions** (e
+`Settings → Actions → General → Workflow permissions` em **Read and
+write**), o workflow abaixo publica sozinho, e aí apaga-se a pasta
+`preview/`.
+
+### GitHub Pages por workflow (preparado)
+
+`.github/workflows/pages.yml` está pronto mas corre **só manualmente**,
+porque enquanto a fonte do Pages não for "GitHub Actions" o job de deploy
+falha em 1 segundo e enche o repositório de execuções vermelhas.
 
 O workflow constrói com `BASE_PATH=/<repo>/` — o Pages serve o projeto numa
 subpasta, não na raiz — e depois corre `scripts/export-static.mjs`, que
