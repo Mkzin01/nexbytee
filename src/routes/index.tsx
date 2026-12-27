@@ -29,7 +29,6 @@ import {
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/components/logo-mark";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import heroMockup from "@/assets/hero-nexbyte.jpg";
 import auroraImg from "@/assets/portfolio/aurora.jpg";
 import novaImg from "@/assets/portfolio/nova.jpg";
 import velaImg from "@/assets/portfolio/vela.jpg";
@@ -448,28 +447,9 @@ function Hero() {
           </p>
         </div>
 
-        {/* O mockup é escuro e, solto sobre o branco, lia-se como um bloco
-            pesado. Assente num palco com um degradé da cor da marca, passa a
-            parecer apresentado em vez de colado. */}
-        <div className="reveal mt-11 sm:mt-20">
-          <div className="relative mx-auto max-w-4xl">
-            <div
-              className="absolute -inset-x-3 -inset-y-5 rounded-[1.75rem] bg-gradient-to-b from-brand-soft via-brand-soft/50 to-transparent sm:-inset-x-10 sm:-inset-y-10 sm:rounded-[2.5rem]"
-              aria-hidden
-            />
-            <img
-              src={heroMockup}
-              alt="Website da NexByte num portátil e num telemóvel"
-              width={920}
-              height={800}
-              loading="eager"
-              className="relative w-full rounded-xl shadow-[0_24px_50px_-28px_rgb(11_18_32/45%)] sm:rounded-2xl sm:shadow-[0_40px_80px_-40px_rgb(11_18_32/35%)]"
-            />
-          </div>
-        </div>
-
-        {/* números, sem molduras */}
-        <dl className="reveal mt-12 grid grid-cols-2 gap-y-8 sm:mt-20 sm:gap-y-10 md:grid-cols-4">
+        {/* Sem imagem, os números fecham o hero. A linha por cima separa-os
+            do bloco de texto para não ficarem a flutuar. */}
+        <dl className="reveal mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-y-8 border-t border-border pt-12 sm:mt-16 sm:gap-y-10 sm:pt-14 md:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.l} className="text-center">
               <dt className="font-display text-xl font-bold sm:text-2xl">
