@@ -394,7 +394,7 @@ const STATS = [
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
+    <section id="top" className="relative overflow-hidden pb-14 pt-28 sm:pb-24 sm:pt-40">
       {/* halo muito ténue, a única decoração do hero */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
@@ -411,17 +411,17 @@ function Hero() {
             Agência web em Portugal
           </span>
 
-          <h1 className="reveal mt-7 font-display text-[2.6rem] font-bold leading-[1.06] sm:text-[3.5rem] lg:text-[4rem]">
+          <h1 className="reveal mt-6 font-display text-[2.15rem] font-bold leading-[1.08] sm:mt-7 sm:text-[3.5rem] sm:leading-[1.06] lg:text-[4rem]">
             Criamos websites que fazem empresas{" "}
             <span className="underline-brand text-brand">crescer</span>.
           </h1>
 
-          <p className="reveal mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="reveal mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-7 sm:text-lg">
             Websites, landing pages e presença digital para empresas em todo Portugal. Do briefing
             ao lançamento em 7 a 21 dias.
           </p>
 
-          <div className="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="reveal mt-7 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row">
             <a
               href={getWhatsAppUrl(
                 "Olá NexByte, gostaria de pedir um orçamento para o meu projeto.",
@@ -439,30 +439,38 @@ function Hero() {
             </a>
           </div>
 
-          <p className="reveal mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-meta">
+          <p className="reveal mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-meta sm:mt-6">
             <span className="flex gap-0.5">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-brand text-brand" />
               ))}
             </span>
-            Mais de 1000 clientes · resposta em menos de 1 hora
+            Mais de 1000 clientes · resposta em 1 hora
           </p>
         </div>
 
-        {/* mockup */}
-        <div className="reveal mt-16 sm:mt-20">
-          <img
-            src={heroMockup}
-            alt="Websites e lojas online desenvolvidos pela NexByte"
-            width={1200}
-            height={960}
-            loading="eager"
-            className="mx-auto w-full max-w-4xl rounded-2xl shadow-[0_40px_80px_-40px_rgb(11_18_32/35%)]"
-          />
+        {/* O mockup é escuro e, solto sobre o branco, lia-se como um bloco
+            pesado. Assente num palco com um degradé da cor da marca, passa a
+            parecer apresentado em vez de colado. */}
+        <div className="reveal mt-11 sm:mt-20">
+          <div className="relative mx-auto max-w-4xl">
+            <div
+              className="absolute -inset-x-3 -inset-y-5 rounded-[1.75rem] bg-gradient-to-b from-brand-soft via-brand-soft/50 to-transparent sm:-inset-x-10 sm:-inset-y-10 sm:rounded-[2.5rem]"
+              aria-hidden
+            />
+            <img
+              src={heroMockup}
+              alt="Websites e lojas online desenvolvidos pela NexByte"
+              width={1200}
+              height={960}
+              loading="eager"
+              className="relative w-full rounded-xl shadow-[0_24px_50px_-28px_rgb(11_18_32/45%)] sm:rounded-2xl sm:shadow-[0_40px_80px_-40px_rgb(11_18_32/35%)]"
+            />
+          </div>
         </div>
 
         {/* números, sem molduras */}
-        <dl className="reveal mt-16 grid grid-cols-2 gap-y-10 sm:mt-20 md:grid-cols-4">
+        <dl className="reveal mt-12 grid grid-cols-2 gap-y-8 sm:mt-20 sm:gap-y-10 md:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.l} className="text-center">
               <dt className="font-display text-xl font-bold sm:text-2xl">
@@ -575,6 +583,23 @@ const services = [
 ];
 
 function Services() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+
+  // Posição no carrossel, só para o indicador. No desktop a lista é uma
+  // grelha e o indicador não aparece.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const on = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      setPage(max <= 0 ? 0 : Math.round((el.scrollLeft / max) * (services.length - 1)));
+    };
+    on();
+    el.addEventListener("scroll", on, { passive: true });
+    return () => el.removeEventListener("scroll", on);
+  }, []);
+
   return (
     <Section
       id="servicos"
@@ -583,13 +608,20 @@ function Services() {
       title="Tudo o que a sua empresa precisa online"
       lead="De um site novo à presença no Google — tratamos de tudo, de ponta a ponta."
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* No telemóvel os oito cartões empilhados davam 2471px de altura.
+          Passam a deslizar na horizontal, com o cartão seguinte à espreita
+          para se perceber que há mais. No desktop volta a ser grelha — e é
+          a mesma lista, não uma cópia escondida por CSS. */}
+      <div
+        ref={railRef}
+        className="scrollbar-hide -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+      >
         {services.map((s, i) => (
           <a
             key={s.title}
             href={getWhatsAppUrl(`Olá NexByte, gostaria de saber mais sobre: ${s.title}`)}
             style={{ transitionDelay: `${(i % 4) * 70}ms` }}
-            className="reveal card card-hover group flex flex-col rounded-xl p-6"
+            className="reveal card card-hover group flex w-[76vw] shrink-0 snap-start flex-col rounded-xl p-6 sm:w-auto sm:shrink"
           >
             <span className="grid h-11 w-11 place-items-center rounded-lg bg-brand-soft text-brand">
               <s.icon className="h-5 w-5" />
@@ -601,6 +633,19 @@ function Services() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
           </a>
+        ))}
+      </div>
+
+      {/* indicador de posição, só no telemóvel */}
+      <div className="mt-7 flex justify-center gap-1.5 sm:hidden" aria-hidden>
+        {services.map((s, i) => (
+          <span
+            key={s.title}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-300",
+              i === page ? "w-5 bg-brand" : "w-1.5 bg-brand/25",
+            )}
+          />
         ))}
       </div>
     </Section>
