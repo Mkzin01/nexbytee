@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "export:static": "node scripts/export-static.mjs"
+    "export:static": "node scripts/export-static.mjs",
+    "build:preview": "BASE_PATH=/nexbytee/preview/ NITRO_PRESET=node vite build && node scripts/export-static.mjs && rm -rf preview && cp -r dist-pages preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

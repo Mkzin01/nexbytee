@@ -8,9 +8,11 @@ name: GitHub Pages
 # As rotas de servidor (/mcp, /.well-known/...) não existem nesta versão —
 # são ferramentas do Lovable e não fazem parte do site público.
 
+# Só manual, de propósito: enquanto Settings > Pages > Source não estiver em
+# "GitHub Actions", o job de deploy falha em 1 segundo e enchia o repositório
+# de execuções vermelhas a cada push. Mudada essa definição, volta a pôr-se
+# o gatilho "push" aqui e apaga-se a pasta preview/.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
