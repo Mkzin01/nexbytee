@@ -13,9 +13,6 @@ import appCss from "../styles.css?url";
 
 const BASE = import.meta.env.BASE_URL;
 
-// Endereço público do site, para as metatags de partilha. Pode ser mudado
-// no build com VITE_SITE_URL quando o domínio final estiver definido.
-const SITE_URL = import.meta.env.VITE_SITE_URL || "https://nexbytee.lovable.app/";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -99,13 +96,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      // Sem isto, um link partilhado no WhatsApp ou no Facebook aparece sem
-      // imagem. Tem de ser URL absoluto: as redes não resolvem caminhos
-      // relativos.
-      { property: "og:image", content: `${SITE_URL}og-image.jpg` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:image", content: `${SITE_URL}og-image.jpg` },
     ],
     links: [
       {
