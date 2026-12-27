@@ -141,6 +141,108 @@
   padding-bottom: 0.06em;
 }
 
+/* ---------------- fundo animado do hero ----------------
+   Tudo em CSS: sem canvas e sem JavaScript, por isso não pesa no arranque
+   nem bloqueia o scroll. As auroras usam radial-gradient em vez de
+   filter: blur(), que seria bem mais caro de pintar. */
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(0 102 255 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 102 255 / 10%) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-pan 26s linear infinite;
+}
+
+@keyframes grid-pan {
+  to {
+    background-position: 60px 60px;
+  }
+}
+
+/* manchas de luz que derivam devagar, como uma aurora */
+@utility aurora-a {
+  background: radial-gradient(closest-side, rgb(0 102 255 / 22%), transparent);
+  animation: drift-a 24s ease-in-out infinite alternate;
+}
+
+@utility aurora-b {
+  background: radial-gradient(closest-side, rgb(56 160 255 / 20%), transparent);
+  animation: drift-b 30s ease-in-out infinite alternate;
+}
+
+@utility aurora-c {
+  background: radial-gradient(closest-side, rgb(120 90 255 / 14%), transparent);
+  animation: drift-c 36s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(-8%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(10%, 6%, 0) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(8%, 2%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-10%, -6%, 0) scale(0.95);
+  }
+}
+
+@keyframes drift-c {
+  from {
+    transform: translate3d(0, 6%, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(-6%, -8%, 0) scale(1.2);
+  }
+}
+
+/* Impulsos a descer, alinhados com a grelha. É o detalhe que faz o fundo
+   ler como tecnológico, em vez de só um degradé bonito. */
+@utility pulse-line {
+  background: linear-gradient(to bottom, transparent, rgb(0 102 255 / 55%), transparent);
+  animation: pulse-fall 7s linear infinite;
+}
+
+@keyframes pulse-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(900%);
+    opacity: 0;
+  }
+}
+
+/* feixe que atravessa a grelha de tempos a tempos */
+@utility hero-beam {
+  background: linear-gradient(100deg, transparent 42%, rgb(0 102 255 / 10%) 50%, transparent 58%);
+  animation: beam-sweep 9s ease-in-out infinite;
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 @utility reveal {
   opacity: 0;
   transform: translateY(14px);
