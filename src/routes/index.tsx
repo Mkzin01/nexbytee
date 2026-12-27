@@ -402,11 +402,8 @@ const STATS = [
  */
 function HeroBackdrop() {
   return (
-    <div
-      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)]"
-      aria-hidden
-    >
-      <div className="hero-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_20%,transparent_78%)]" />
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      <div className="hero-grid absolute inset-0" />
 
       <div className="aurora-a absolute -left-[15%] -top-[30%] h-[42rem] w-[42rem] rounded-full" />
       <div className="aurora-b absolute -right-[18%] -top-[18%] h-[38rem] w-[38rem] rounded-full" />
@@ -427,6 +424,10 @@ function HeroBackdrop() {
       ))}
 
       <div className="hero-beam absolute -inset-y-10 left-0 w-full" />
+
+      {/* Esbatimento final por cima, em vez de mask-image: o Safari do iOS não
+          repinta máscaras sobre filhos animados e deixa rastos. */}
+      <div className="hero-fade absolute inset-x-0 bottom-0 h-2/5" />
     </div>
   );
 }

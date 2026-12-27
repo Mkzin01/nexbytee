@@ -148,30 +148,54 @@
 
 @utility hero-grid {
   background-image:
+    radial-gradient(ellipse 75% 65% at 50% 0%, transparent 20%, var(--background) 78%),
     linear-gradient(to right, rgb(0 102 255 / 10%) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(0 102 255 / 10%) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background-size:
+    100% 100%,
+    60px 60px,
+    60px 60px;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
   animation: grid-pan 26s linear infinite;
 }
 
+/* Só as camadas da grelha deslizam; o esbatimento radial fica parado. */
 @keyframes grid-pan {
   to {
-    background-position: 60px 60px;
+    background-position:
+      0 0,
+      60px 60px,
+      60px 60px;
   }
+}
+
+/* Esbate o fundo antes de o conteúdo acabar. É uma camada opaca por cima,
+   não uma máscara: o Safari do iOS deixa rastos ao mascarar filhos animados. */
+@utility hero-fade {
+  background: linear-gradient(to bottom, transparent, var(--background) 92%);
 }
 
 /* manchas de luz que derivam devagar, como uma aurora */
 @utility aurora-a {
+  will-change: transform;
+  backface-visibility: hidden;
   background: radial-gradient(closest-side, rgb(0 102 255 / 22%), transparent);
   animation: drift-a 24s ease-in-out infinite alternate;
 }
 
 @utility aurora-b {
+  will-change: transform;
+  backface-visibility: hidden;
   background: radial-gradient(closest-side, rgb(56 160 255 / 20%), transparent);
   animation: drift-b 30s ease-in-out infinite alternate;
 }
 
 @utility aurora-c {
+  will-change: transform;
+  backface-visibility: hidden;
   background: radial-gradient(closest-side, rgb(120 90 255 / 14%), transparent);
   animation: drift-c 36s ease-in-out infinite alternate;
 }
@@ -206,13 +230,15 @@
 /* Impulsos a descer, alinhados com a grelha. É o detalhe que faz o fundo
    ler como tecnológico, em vez de só um degradé bonito. */
 @utility pulse-line {
+  will-change: transform;
+  backface-visibility: hidden;
   background: linear-gradient(to bottom, transparent, rgb(0 102 255 / 55%), transparent);
   animation: pulse-fall 7s linear infinite;
 }
 
 @keyframes pulse-fall {
   0% {
-    transform: translateY(-100%);
+    transform: translate3d(0, -100%, 0);
     opacity: 0;
   }
   12% {
@@ -222,24 +248,26 @@
     opacity: 1;
   }
   100% {
-    transform: translateY(900%);
+    transform: translate3d(0, 900%, 0);
     opacity: 0;
   }
 }
 
 /* feixe que atravessa a grelha de tempos a tempos */
 @utility hero-beam {
+  will-change: transform;
+  backface-visibility: hidden;
   background: linear-gradient(100deg, transparent 42%, rgb(0 102 255 / 10%) 50%, transparent 58%);
   animation: beam-sweep 9s ease-in-out infinite;
 }
 
 @keyframes beam-sweep {
   0% {
-    transform: translateX(-120%);
+    transform: translate3d(-120%, 0, 0);
   }
   55%,
   100% {
-    transform: translateX(120%);
+    transform: translate3d(120%, 0, 0);
   }
 }
 
