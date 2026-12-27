@@ -11,7 +11,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  MessageCircle,
   Minus,
   Palette,
   Phone,
@@ -29,6 +28,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "@/components/logo-mark";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import heroMockup from "@/assets/hero-nexbyte.jpg";
 import auroraImg from "@/assets/portfolio/aurora.jpg";
 import novaImg from "@/assets/portfolio/nova.jpg";
@@ -38,7 +38,6 @@ import helixLogo from "@/assets/logos/helix-logo.png";
 import verdeLogo from "@/assets/logos/verde-logo.png";
 import luminaLogo from "@/assets/logos/lumina-logo.png";
 import atlasLogo from "@/assets/logos/atlas-logo.png";
-import whatsappIcon from "@/assets/whatsapp.svg";
 
 const WHATSAPP_NUMBER = "351932111175";
 const getWhatsAppUrl = (text: string) =>
@@ -222,7 +221,7 @@ function WhatsAppFloat() {
       className="group fixed bottom-5 right-5 z-[60] flex h-14 items-center gap-0 overflow-hidden rounded-full bg-[#25D366] pl-4 pr-4 shadow-[0_10px_28px_-10px_rgb(37_211_102/60%)] transition-all duration-300 hover:shadow-[0_14px_34px_-10px_rgb(37_211_102/70%)] sm:bottom-8 sm:right-8"
       aria-label="Falar no WhatsApp"
     >
-      <img src={whatsappIcon} alt="" className="h-6 w-6 shrink-0 brightness-0 invert" />
+      <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
       <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold text-white transition-all duration-300 group-hover:ml-2.5 group-hover:max-w-[8rem]">
         Falar agora
       </span>
@@ -460,9 +459,9 @@ function Hero() {
             />
             <img
               src={heroMockup}
-              alt="Websites e lojas online desenvolvidos pela NexByte"
-              width={1200}
-              height={960}
+              alt="Website da NexByte num portátil e num telemóvel"
+              width={920}
+              height={800}
               loading="eager"
               className="relative w-full rounded-xl shadow-[0_24px_50px_-28px_rgb(11_18_32/45%)] sm:rounded-2xl sm:shadow-[0_40px_80px_-40px_rgb(11_18_32/35%)]"
             />
@@ -1163,7 +1162,7 @@ function FinalCTA() {
             )}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-brand transition-colors hover:bg-white/90 sm:w-auto"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-[18px] w-[18px]" />
             Falar no WhatsApp
           </a>
           <a
@@ -1221,7 +1220,7 @@ function Footer() {
                   href={getWhatsAppUrl("Olá NexByte, gostaria de falar convosco.")}
                   className="inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-brand"
                 >
-                  <MessageCircle className="h-4 w-4 text-brand" /> WhatsApp
+                  <WhatsAppIcon className="h-4 w-4 text-brand" /> WhatsApp
                 </a>
               </li>
               <li>
